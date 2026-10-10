@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@media print {
+    aside, header, button, .no-print { display: none !important; }
+    body, main { background: white !important; color: black !important; }
+    main { padding: 0 !important; }
+    .surface, .table-shell { border-color: #cbd5e1 !important; box-shadow: none !important; }
+    .data-table td, .data-table th { color: black !important; }
+}
+
+@layer base {
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100; }
+    [x-cloak] { display: none !important; }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent, #4f46e5) 35%, transparent); outline-offset: 2px; }
+}
+
+@layer components {
+    .surface { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+    .field { @apply block min-h-11 w-full rounded-xl border-slate-300 bg-white text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100; }
+    .field-error { @apply mt-1 text-sm text-red-600 dark:text-red-400; }
+    .nav-link { @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white; }
+    .nav-link-active { color: var(--accent, #4f46e5); background: color-mix(in srgb, var(--accent, #4f46e5) 10%, transparent); }
+    .table-shell { @apply max-w-full touch-pan-x overscroll-x-contain overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900; }
+    .data-table { @apply min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-800; }
+    .data-table thead { @apply bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:bg-slate-900/60 dark:text-slate-400; }
+    .data-table th { @apply px-5 py-3; }
+    .data-table td { @apply whitespace-nowrap px-5 py-4 text-slate-700 dark:text-slate-300; }
+    .data-table tbody { @apply divide-y divide-slate-100 dark:divide-slate-800; }
+    .data-table tbody tr { @apply transition hover:bg-slate-50 dark:hover:bg-slate-800/50; }
+    .tap-target { @apply min-h-11 min-w-11 items-center justify-center; }
+}
+
+@media (max-width: 639px) {
+    .data-table th { padding: 0.65rem 0.75rem; }
+    .data-table td { padding: 0.75rem; }
+    .surface { border-radius: 0.875rem; }
+}

@@ -1,0 +1,3 @@
+<x-layouts.app title="Change password" heading="Change password" subheading="Other active sessions will be signed out.">
+    <div class="max-w-2xl"><x-card title="Update password"><form method="POST" action="{{ route('password.update') }}" class="space-y-5">@csrf @method('PUT')<x-input name="current_password" label="Current password" type="password" autocomplete="current-password" required/><x-input name="password" label="New password" type="password" autocomplete="new-password" hint="Use at least 12 characters." required/><x-input name="password_confirmation" label="Confirm new password" type="password" autocomplete="new-password" required/><x-button type="submit">Update password</x-button></form></x-card></div>
+</x-layouts.app>

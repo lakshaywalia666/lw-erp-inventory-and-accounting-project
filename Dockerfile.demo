@@ -1,0 +1,7 @@
+FROM lakshaywalia666/portfolio-demos:php-runtime-20261010-1
+WORKDIR /var/www/app
+COPY . .
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+ && DB_CONNECTION=sqlite DB_DATABASE=:memory: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
+ && chown -R www-data:www-data storage bootstrap/cache
+RUN sed -i 's|/var/www/html|/var/www/app/public|g' /etc/apache2/sites-available/000-default.conf

@@ -1,0 +1,2 @@
+@props(['title', 'message', 'action' => null, 'href' => null])
+<div class="surface px-6 py-14 text-center"><div class="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-xl dark:bg-slate-800">◇</div><h2 class="mt-4 font-semibold">{{ $title }}</h2><p class="mx-auto mt-2 max-w-md text-sm text-slate-500">{{ $message }}</p>@if($action && $href)<x-button class="mt-5" :href="$href">{{ $action }}</x-button>@endif</div>
