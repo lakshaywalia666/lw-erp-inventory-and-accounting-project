@@ -17,7 +17,9 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         if ($publicPath = config('business.public_path')) {
-            $this->app->usePublicPath($publicPath);
+            $absolute = str_starts_with($publicPath, '/')
+                || preg_match('~^[A-Za-z]:[\\\\/]~', $publicPath);
+            $this->app->usePublicPath($absolute ? $publicPath : $this->app->basePath($publicPath));
         }
         $this->app->singleton(BusinessSettings::class);
     }

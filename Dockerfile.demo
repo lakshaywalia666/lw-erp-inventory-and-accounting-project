@@ -1,6 +1,15 @@
+FROM node:24-alpine AS assets
+WORKDIR /assets
+RUN npm install -g pnpm@11.19.0
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY resources ./resources
+COPY vite.config.js ./
+RUN npm run build
 FROM lakshaywalia666/portfolio-demos:php-runtime-20261010-1
 WORKDIR /var/www/app
 COPY . .
+COPY --from=assets /assets/public/build ./public/build
 RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
  && DB_CONNECTION=sqlite DB_DATABASE=:memory: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
  && chown -R www-data:www-data storage bootstrap/cache

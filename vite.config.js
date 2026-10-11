@@ -7,7 +7,7 @@ export default defineConfig({
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js'],
-            publicDirectory: '../../public_html',
+            publicDirectory: 'public',
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {
